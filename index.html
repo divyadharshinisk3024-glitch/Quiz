@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>Real‑Time Quiz</title>
+    <!-- Tailwind via CDN + a touch of custom style -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons (optional but adds polish) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="flex items-center justify-center p-4 md:p-8 min-h-screen">
+    <div
+      id="quizApp"
+      class="w-full max-w-3xl mx-auto glass rounded-3xl p-6 md:p-8 text-white shadow-2xl fade-enter"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <h1
+          class="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2"
+        >
+          <i class="fas fa-bolt text-yellow-300"></i> QuizArc
+        </h1>
+        <div
+          class="flex items-center gap-4 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm"
+        >
+          <i class="far fa-clock text-blue-200"></i>
+          <span
+            id="timerDisplay"
+            class="text-xl font-mono font-semibold min-w-[2.5rem] text-center"
+            >30</span
+          >
+          <span class="text-sm text-white/70">s</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="flex-1 h-2.5 bg-white/20 rounded-full overflow-hidden">
+          <div
+            id="progressFill"
+            class="progress-fill h-full bg-gradient-to-r from-emerald-400 to-blue-400 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+        <span
+          id="questionCounter"
+          class="text-sm font-medium whitespace-nowrap bg-white/10 px-3 py-1 rounded-full"
+          >1 / 10</span
+        >
+      </div>
+
+      <!-- main quiz card -->
+      <div
+        id="quizCard"
+        class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-7 shadow-inner border border-white/10"
+      >
+        <!-- question -->
+        <div
+          id="questionText"
+          class="text-xl md:text-2xl font-semibold mb-6 leading-snug"
+        >
+          Loading question...
+        </div>
+
+        <!-- options container -->
+        <div id="optionsContainer" class="grid grid-cols-2 gap-3.5 mb-6">
+          <!-- options injected by JS -->
+        </div>
+
+        <!-- status / score row -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-3 mt-2 text-sm border-t border-white/10 pt-4"
+        >
+          <div class="flex items-center gap-4 flex-wrap">
+            <span
+              ><i class="fas fa-check-circle text-emerald-400 mr-1"></i>
+              <span id="correctCount">0</span></span
+            >
+            <span
+              ><i class="fas fa-times-circle text-red-400 mr-1"></i>
+              <span id="wrongCount">0</span></span
+            >
+            <span
+              ><i class="fas fa-minus-circle text-gray-300 mr-1"></i>
+              <span id="unansweredCount">0</span></span
+            >
+          </div>
+          <div class="font-medium bg-white/10 px-3 py-1 rounded-full">
+            <i class="fas fa-star text-yellow-300 mr-1"></i>
+            <span id="scorePercent">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- restart button always visible -->
+      <div class="mt-6 text-center">
+        <button
+          id="restartBtn"
+          class="px-8 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 rounded-full font-bold text-white shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 border border-white/20"
+        >
+          <i class="fas fa-sync-alt mr-2"></i> Restart Quiz
+        </button>
+      </div>
+
+      <!-- hidden result card (shown instead of quizCard) -->
+      <div
+        id="resultCard"
+        class="hidden bg-white/10 backdrop-blur-sm rounded-2xl mt-5 p-6 md:p-8 text-center fade-enter"
+      >
+        <div id="resultIcon" class="text-6xl mb-3">🏆</div>
+        <h2 id="resultTitle" class="text-3xl font-bold mb-2">Excellent!</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-6 text-sm">
+          <div class="bg-white/10 p-3 rounded-xl">
+            <span class="block text-2xl font-bold" id="rCorrect">0</span>
+            Correct
+          </div>
+          <div class="bg-white/10 p-3 rounded-xl">
+            <span class="block text-2xl font-bold" id="rWrong">0</span> Wrong
+          </div>
+          <div class="bg-white/10 p-3 rounded-xl">
+            <span class="block text-2xl font-bold" id="rUnanswered">0</span>
+            Unanswered
+          </div>
+          <div class="bg-white/10 p-3 rounded-xl">
+            <span class="block text-2xl font-bold" id="rPercent">0%</span> Score
+          </div>
+        </div>
+        <p id="resultMessage" class="text-lg mb-4">Keep it up!</p>
+        <button
+          id="restartFromResult"
+          class="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 rounded-full font-bold text-white shadow-lg transition-all duration-200 hover:scale-105"
+        >
+          <i class="fas fa-undo-alt mr-2"></i> Play Again
+        </button>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

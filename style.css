@@ -1,0 +1,71 @@
+/* custom glassmorphism & subtle animations */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+.fade-enter {
+  animation: fadeIn 0.35s ease-in-out;
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.option-btn {
+  transition: all 0.15s ease;
+  border: 2px solid transparent;
+}
+.option-btn:hover:not(:disabled) {
+  transform: scale(1.01);
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+}
+.option-btn:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+.correct-highlight {
+  background: #22c55e !important;
+  border-color: #16a34a !important;
+  color: white !important;
+}
+.wrong-highlight {
+  background: #ef4444 !important;
+  border-color: #dc2626 !important;
+  color: white !important;
+}
+.show-correct {
+  background: #22c55e !important;
+  border-color: #16a34a !important;
+  color: white !important;
+}
+/* progress bar smooth */
+.progress-fill {
+  transition: width 0.4s ease;
+}
+/* score card glow */
+.score-glow {
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+}
+body {
+  background: linear-gradient(145deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);
+  min-height: 100vh;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+/* keyboard hint */
+.key-hint {
+  font-size: 0.7rem;
+  letter-spacing: 0.3px;
+}
